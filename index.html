@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CloudDeck — Cloud Services Demo Platform</title>
+  <meta name="description" content="Interactive demo platform showcasing Virtual Machines, Docker containers, and AWS cloud services with live simulations and step-by-step guides." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════ NAV ═══════════════════════ -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <div class="nav-brand">
+        <div class="brand-logo">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M16 2L2 9l14 7 14-7L16 2z" fill="url(#g1)"/><path d="M2 23l14 7 14-7" stroke="url(#g2)" stroke-width="2" stroke-linecap="round"/><path d="M2 16l14 7 14-7" stroke="url(#g3)" stroke-width="2" stroke-linecap="round"/><defs><linearGradient id="g1" x1="2" y1="2" x2="30" y2="16" gradientUnits="userSpaceOnUse"><stop stop-color="#6C63FF"/><stop offset="1" stop-color="#00D8B4"/></linearGradient><linearGradient id="g2" x1="2" y1="23" x2="30" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#6C63FF"/><stop offset="1" stop-color="#00D8B4"/></linearGradient><linearGradient id="g3" x1="2" y1="16" x2="30" y2="23" gradientUnits="userSpaceOnUse"><stop stop-color="#6C63FF"/><stop offset="1" stop-color="#00D8B4"/></linearGradient></defs></svg>
+        </div>
+        <span class="brand-name">CloudDeck</span>
+        <span class="brand-tag">Demo</span>
+      </div>
+      <div class="nav-links">
+        <a href="#vm-plans" class="nav-link">VM Plans</a>
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#docker-usecases" class="nav-link">Docker</a>
+        <a href="#hardware" class="nav-link">Hardware</a>
+        <a href="#pricing" class="nav-link">Pricing</a>
+        <a href="#guide" class="nav-link">Step Guide</a>
+        <a href="#metrics" class="nav-link">Metrics</a>
+      </div>
+      <div class="nav-actions">
+        <button class="btn-ghost" onclick="openAuthModal('login')">Sign in to console</button>
+        <button class="btn-primary" onclick="openAuthModal('signup')">Create account</button>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════ HERO ═══════════════════════ -->
+  <section class="hero" id="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-orbs">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="status-dot pulse"></span>
+        <span>The Next-Generation Cloud Provider</span>
+      </div>
+      <h1 class="hero-title">
+        AWS-Level Power.<br/>
+        <span class="gradient-text">Half the Price.</span>
+      </h1>
+      <p class="hero-sub">
+        Get crazy fast managed database services, unlimited scalability, and premium enterprise-grade features built right in—all without the AWS premium.
+      </p>
+      <div class="hero-cta">
+        <button class="btn-hero-primary" onclick="scrollToSection('services')">
+          <svg viewBox="0 0 20 20"><path d="M10 2C5.58 2 2 5.58 2 10s3.58 8 8 8 8-3.58 8-8-3.58-8-8-8zm3.54 5.46l-4 4a.75.75 0 01-1.06 0l-2-2a.75.75 0 011.06-1.06L9 9.94l3.46-3.54a.75.75 0 011.08 1.06z" fill="currentColor"/></svg>
+          Explore Services
+        </button>
+        <button class="btn-hero-ghost" onclick="scrollToSection('guide')">
+          View Step Guide  →
+        </button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-num" data-count="3">0</span>
+          <span class="stat-label">Cloud Platforms</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num" data-count="12">0</span>
+          <span class="stat-label">Services Simulated</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-num" data-count="99">0</span>
+          <span class="stat-label">% Uptime</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card-stack">
+        <div class="floating-card fc-1">
+          <div class="fc-icon">🖥️</div>
+          <div class="fc-text"><b>VM-Ubuntu-01</b><br/><span class="fc-status green">● Running</span></div>
+        </div>
+        <div class="floating-card fc-2">
+          <div class="fc-icon">🐳</div>
+          <div class="fc-text"><b>nginx:latest</b><br/><span class="fc-status blue">● Deployed</span></div>
+        </div>
+        <div class="floating-card fc-3">
+          <div class="fc-icon">⚡</div>
+          <div class="fc-text"><b>lambda-api</b><br/><span class="fc-status purple">● Active</span></div>
+        </div>
+        <div class="hero-center-card">
+          <div class="hcc-rings">
+            <div class="hcc-ring r1"></div>
+            <div class="hcc-ring r2"></div>
+            <div class="hcc-ring r3"></div>
+          </div>
+          <div class="hcc-core">
+            <svg viewBox="0 0 48 48" fill="none"><path d="M24 6L6 15l18 9 18-9L24 6z" fill="url(#h1)"/><path d="M6 33l18 9 18-9" stroke="url(#h2)" stroke-width="2.5" stroke-linecap="round"/><path d="M6 24l18 9 18-9" stroke="url(#h3)" stroke-width="2.5" stroke-linecap="round"/><defs><linearGradient id="h1" x1="6" y1="6" x2="42" y2="24" gradientUnits="userSpaceOnUse"><stop stop-color="#6C63FF"/><stop offset="1" stop-color="#00D8B4"/></linearGradient><linearGradient id="h2" x1="6" y1="33" x2="42" y2="42" gradientUnits="userSpaceOnUse"><stop stop-color="#6C63FF"/><stop offset="1" stop-color="#00D8B4"/></linearGradient><linearGradient id="h3" x1="6" y1="24" x2="42" y2="33" gradientUnits="userSpaceOnUse"><stop stop-color="#6C63FF"/><stop offset="1" stop-color="#00D8B4"/></linearGradient></defs></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════ VM PLANS ═══════════════════════ -->
+  <section class="vm-plans-section" id="vm-plans">
+    <div class="section-header">
+      <span class="section-eyebrow">Virtual Machine Plans</span>
+      <h2 class="section-title">VMs for Every Scale</h2>
+      <p class="section-sub">Whether you're a solo developer, a growing team, or an enterprise organization — we have a VM tier designed for your workload.</p>
+    </div>
+
+    <!-- Plan comparison cards -->
+    <div class="plans-grid">
+
+      <!-- Individual -->
+      <div class="plan-card">
+        <div class="plan-header">
+          <div class="plan-icon">👤</div>
+          <div class="plan-tier">Individual</div>
+          <div class="plan-subtitle">Solo dev, student, freelancer</div>
+        </div>
+        <div class="plan-price"><span class="price-num">$8</span><span class="price-per">/mo</span></div>
+        <div class="plan-instance-type">t2.micro · 1 vCPU · 1 GB RAM</div>
+        <ul class="plan-features">
+          <li><span class="pf-icon">✓</span> 1 VM instance (always-on)</li>
+          <li><span class="pf-icon">✓</span> 30 GB SSD EBS storage</li>
+          <li><span class="pf-icon">✓</span> SSH key-pair access</li>
+          <li><span class="pf-icon">✓</span> Ubuntu / Amazon Linux</li>
+          <li><span class="pf-icon">✓</span> 1 Elastic IP address</li>
+          <li><span class="pf-icon">✓</span> Basic CloudWatch monitoring</li>
+          <li class="pf-dim"><span class="pf-icon">–</span> No auto-scaling</li>
+          <li class="pf-dim"><span class="pf-icon">–</span> No load balancer</li>
+        </ul>
+        <div class="plan-use-cases">
+          <div class="puc-label">Best for</div>
+          <div class="puc-tags">
+            <span class="puc-tag">Personal projects</span>
+            <span class="puc-tag">Learning AWS</span>
+            <span class="puc-tag">Dev environment</span>
+            <span class="puc-tag">Portfolio hosting</span>
+          </div>
+        </div>
+        <button class="plan-btn" onclick="purchasePlan('t2.micro', 'Individual', 8)">Deploy Instance →</button>
+      </div>
+
+      <!-- Team -->
+      <div class="plan-card featured">
+        <div class="plan-popular-badge">Most Popular</div>
+        <div class="plan-header">
+          <div class="plan-icon">👥</div>
+          <div class="plan-tier">Team</div>
+          <div class="plan-subtitle">Startups &amp; small teams (5–20 users)</div>
+        </div>
+        <div class="plan-price"><span class="price-num">$74</span><span class="price-per">/mo</span></div>
+        <div class="plan-instance-type">t3.medium · 2 vCPU · 4 GB RAM</div>
+        <ul class="plan-features">
+          <li><span class="pf-icon">✓</span> Up to 5 VM instances</li>
+          <li><span class="pf-icon">✓</span> 100 GB SSD storage per VM</li>
+          <li><span class="pf-icon">✓</span> Private key management (IAM)</li>
+          <li><span class="pf-icon">✓</span> All major OS options</li>
+          <li><span class="pf-icon">✓</span> Auto Scaling Group (min 2)</li>
+          <li><span class="pf-icon">✓</span> Application Load Balancer</li>
+          <li><span class="pf-icon">✓</span> Detailed CloudWatch dashboards</li>
+          <li><span class="pf-icon">✓</span> VPC with public + private subnets</li>
+        </ul>
+        <div class="plan-use-cases">
+          <div class="puc-label">Best for</div>
+          <div class="puc-tags">
+            <span class="puc-tag">SaaS MVPs</span>
+            <span class="puc-tag">API backends</span>
+            <span class="puc-tag">Internal tools</span>
+            <span class="puc-tag">CI/CD pipelines</span>
+          </div>
+        </div>
+        <button class="plan-btn featured-btn" onclick="purchasePlan('t3.medium', 'Team', 74)">Deploy Instance →</button>
+      </div>
+
+      <!-- Enterprise -->
+      <div class="plan-card">
+        <div class="plan-header">
+          <div class="plan-icon">🏢</div>
+          <div class="plan-tier">Enterprise</div>
+          <div class="plan-subtitle">Large orgs &amp; mission-critical workloads</div>
+        </div>
+        <div class="plan-price"><span class="price-num">Custom</span></div>
+        <div class="plan-instance-type">c5.xlarge+ · 4–96 vCPU · Up to 384 GB RAM</div>
+        <ul class="plan-features">
+          <li><span class="pf-icon">✓</span> Unlimited VM instances</li>
+          <li><span class="pf-icon">✓</span> Multi-AZ &amp; multi-region failover</li>
+          <li><span class="pf-icon">✓</span> Dedicated hardware (Bare Metal)</li>
+          <li><span class="pf-icon">✓</span> VPC Peering &amp; Transit Gateway</li>
+          <li><span class="pf-icon">✓</span> Auto Scaling (min 5, max unlimited)</li>
+          <li><span class="pf-icon">✓</span> WAF + Shield DDoS protection</li>
+          <li><span class="pf-icon">✓</span> 99.99% SLA &amp; 24×7 support</li>
+          <li><span class="pf-icon">✓</span> Compliance: SOC2, HIPAA, PCI-DSS</li>
+        </ul>
+        <div class="plan-use-cases">
+          <div class="puc-label">Best for</div>
+          <div class="puc-tags">
+            <span class="puc-tag">Fintech platforms</span>
+            <span class="puc-tag">Healthcare apps</span>
+            <span class="puc-tag">E-commerce at scale</span>
+            <span class="puc-tag">ML/AI workloads</span>
+          </div>
+        </div>
+        <button class="plan-btn" onclick="purchasePlan('c5.xlarge', 'Enterprise', 200)">Deploy Instance →</button>
+      </div>
+    </div>
+
+    <!-- VM Comparison Table -->
+    <div class="compare-table-wrap">
+      <div class="compare-table-title">Full Instance Specification Comparison</div>
+      <div class="compare-scroll">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Instance</th><th>vCPU</th><th>RAM</th><th>Network</th><th>Storage I/O</th><th>GPU</th><th>Use Case</th><th>Cost/hr</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="ct-highlight">
+              <td><span class="ct-chip free">FREE TIER</span> t2.micro</td><td>1</td><td>1 GB</td><td>Low-Moderate</td><td>—</td><td>—</td><td>Dev, testing</td><td>$0.0116</td>
+            </tr>
+            <tr>
+              <td>t3.small</td><td>2</td><td>2 GB</td><td>Up to 5 Gbps</td><td>—</td><td>—</td><td>Small web apps</td><td>$0.0208</td>
+            </tr>
+            <tr>
+              <td>t3.medium</td><td>2</td><td>4 GB</td><td>Up to 5 Gbps</td><td>—</td><td>—</td><td>APIs, microservices</td><td>$0.0416</td>
+            </tr>
+            <tr>
+              <td>c5.xlarge</td><td>4</td><td>8 GB</td><td>Up to 10 Gbps</td><td>EBS optimized</td><td>—</td><td>Compute-heavy apps</td><td>$0.1700</td>
+            </tr>
+            <tr>
+              <td>m5.2xlarge</td><td>8</td><td>32 GB</td><td>Up to 10 Gbps</td><td>EBS optimized</td><td>—</td><td>Balanced production</td><td>$0.3840</td>
+            </tr>
+            <tr>
+              <td>r5.4xlarge</td><td>16</td><td>128 GB</td><td>Up to 10 Gbps</td><td>EBS optimized</td><td>—</td><td>In-memory workloads</td><td>$1.0080</td>
+            </tr>
+            <tr>
+              <td>p3.2xlarge</td><td>8</td><td>61 GB</td><td>Up to 10 Gbps</td><td>EBS optimized</td><td>1× NVIDIA V100</td><td>ML training</td><td>$3.0600</td>
+            </tr>
+            <tr>
+              <td>p4d.24xlarge</td><td>96</td><td>1152 GB</td><td>400 Gbps</td><td>8× NVMe SSD</td><td>8× NVIDIA A100</td><td>Deep learning</td><td>$32.7726</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════ COMPARISON SECTION ═══════════════════════ -->
+  <section class="comparison-section" id="comparison">
+    <div class="comp-inner">
+      <div class="comp-header">
+        <span class="section-eyebrow">Why Choose CloudDeck</span>
+        <h2 class="section-title">Crazy powerful. Much less money.</h2>
+      </div>
+      <div class="comp-grid">
+        <div class="comp-card">
+          <div class="comp-icon">💸</div>
+          <h3 class="comp-title">Unbelievable Pricing</h3>
+          <p class="comp-desc">Save up to 70% compared to AWS EC2 and RDS. No hidden bandwidth fees, no complex pricing calculators. Just pure performance at half the cost.</p>
+        </div>
+        <div class="comp-card">
+          <div class="comp-icon">✨</div>
+          <h3 class="comp-title">Extra Features Built-In</h3>
+          <p class="comp-desc">DDoS protection, automated daily backups, and real-time CloudWatch-style monitoring are included for free on every tier. Don't pay extra for the basics.</p>
+        </div>
+        <div class="comp-card">
+          <div class="comp-icon">⚡</div>
+          <h3 class="comp-title">Insane Performance</h3>
+          <p class="comp-desc">Running on the latest NVMe storage and dedicated CPUs out-of-the-box. Get crazy fast read/write speeds for your databases without provisioning IOPS.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════ SERVICES TABS ═══════════════════════ -->
+  <section class="services-section" id="services">
+    <div class="section-header">
+      <span class="section-eyebrow">Interactive Demos</span>
+      <h2 class="section-title">Choose a Cloud Service</h2>
+      <p class="section-sub">Click any tab to launch an interactive simulation with real-time terminal output</p>
+    </div>
+
+    <div class="service-tabs">
+      <button class="tab-btn active" data-tab="vm" id="tab-vm">
+        <span class="tab-icon">🖥️</span>
+        <span class="tab-label">Virtual Machines</span>
+        <span class="tab-sub">EC2 / Compute</span>
+      </button>
+      <button class="tab-btn" data-tab="docker" id="tab-docker">
+        <span class="tab-icon">🐳</span>
+        <span class="tab-label">Docker Containers</span>
+        <span class="tab-sub">Containerization</span>
+      </button>
+      <button class="tab-btn" data-tab="aws" id="tab-aws">
+        <span class="tab-icon">☁️</span>
+        <span class="tab-label">AWS Services</span>
+        <span class="tab-sub">S3 · Lambda · RDS</span>
+      </button>
+    </div>
+
+    <!-- ── VM Panel ── -->
+    <div class="tab-panel active" id="panel-vm">
+      <div class="panel-grid">
+        <div class="panel-controls">
+          <div class="controls-header">
+            <h3>Virtual Machine Console</h3>
+            <span class="vm-status-badge" id="vm-status-badge">Stopped</span>
+          </div>
+          <div class="config-group">
+            <label class="cfg-label">Instance Type</label>
+            <select class="cfg-select" id="vm-type">
+              <option value="t2.micro">t2.micro — 1 vCPU, 1 GB RAM (Free Tier)</option>
+              <option value="t3.medium">t3.medium — 2 vCPU, 4 GB RAM</option>
+              <option value="c5.xlarge">c5.xlarge — 4 vCPU, 8 GB RAM</option>
+              <option value="m5.2xlarge">m5.2xlarge — 8 vCPU, 32 GB RAM</option>
+            </select>
+          </div>
+          <div class="config-group">
+            <label class="cfg-label">Operating System</label>
+            <select class="cfg-select" id="vm-os">
+              <option value="ubuntu">Ubuntu 22.04 LTS</option>
+              <option value="amazon">Amazon Linux 2023</option>
+              <option value="centos">CentOS Stream 9</option>
+              <option value="windows">Windows Server 2022</option>
+            </select>
+          </div>
+          <div class="config-group">
+            <label class="cfg-label">Region</label>
+            <select class="cfg-select" id="vm-region">
+              <option value="us-east-1">US East (N. Virginia)</option>
+              <option value="ap-south-1">Asia Pacific (Mumbai)</option>
+              <option value="eu-west-1">Europe (Ireland)</option>
+              <option value="us-west-2">US West (Oregon)</option>
+            </select>
+          </div>
+          <div class="specs-display" id="vm-specs">
+            <div class="spec-row"><span>vCPU</span><span class="spec-val" id="spec-cpu">1</span></div>
+            <div class="spec-row"><span>Memory</span><span class="spec-val" id="spec-ram">1 GB</span></div>
+            <div class="spec-row"><span>Storage</span><span class="spec-val">30 GB SSD</span></div>
+            <div class="spec-row"><span>Network</span><span class="spec-val">Up to 5 Gbps</span></div>
+          </div>
+          <div class="action-buttons">
+            <button class="action-btn primary" id="vm-launch-btn" onclick="vmDemo.launch()">
+              <svg viewBox="0 0 20 20"><polygon points="5,3 19,10 5,17" fill="currentColor"/></svg>
+              Launch Instance
+            </button>
+            <button class="action-btn danger" id="vm-stop-btn" onclick="vmDemo.stop()" disabled>
+              <svg viewBox="0 0 20 20"><rect x="4" y="4" width="12" height="12" rx="2" fill="currentColor"/></svg>
+              Terminate
+            </button>
+            <button class="action-btn secondary" id="vm-ssh-btn" onclick="vmDemo.ssh()" disabled>
+              <svg viewBox="0 0 20 20"><path d="M3 5a2 2 0 012-2h10a2 2 0 012 2v2a2 2 0 01-2 2H5a2 2 0 01-2-2V5zm0 6a2 2 0 012-2h10a2 2 0 012 2v2a2 2 0 01-2 2H5a2 2 0 01-2-2v-2z" fill="currentColor"/></svg>
+              SSH Connect
+            </button>
+          </div>
+          <div class="cost-card">
+            <div class="cost-label">Estimated Cost</div>
+            <div class="cost-value" id="vm-cost">$0.0116/hr</div>
+            <div class="cost-sub">~$8.47/month</div>
+          </div>
+        </div>
+        <div class="panel-terminal">
+          <div class="terminal-header">
+            <div class="terminal-dots">
+              <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            </div>
+            <span class="terminal-title" id="vm-terminal-title">ec2-instance — bash</span>
+            <div class="terminal-actions">
+              <button class="term-btn" onclick="clearTerminal('vm-terminal')">Clear</button>
+              <button class="term-btn" onclick="copyTerminal('vm-terminal')">Copy</button>
+            </div>
+          </div>
+          <div class="terminal-body" id="vm-terminal">
+            <div class="term-line"><span class="term-prompt">$</span> <span class="term-cmd">aws ec2 describe-instances --region us-east-1</span></div>
+            <div class="term-line term-output">CloudDeck VM Console — Ready. Select configuration and click Launch Instance.</div>
+            <div class="term-line term-output dim">Instance type: t2.micro | OS: Ubuntu 22.04 LTS | Region: us-east-1</div>
+          </div>
+        </div>
+      </div>
+      <div class="vm-metrics-row" id="vm-metrics-row" style="display:none">
+        <div class="mini-metric" id="mm-cpu">
+          <div class="mm-label">CPU Usage</div>
+          <div class="mm-bar-wrap"><div class="mm-bar" id="bar-cpu" style="width:0%"></div></div>
+          <div class="mm-val" id="val-cpu">0%</div>
+        </div>
+        <div class="mini-metric" id="mm-ram">
+          <div class="mm-label">Memory</div>
+          <div class="mm-bar-wrap"><div class="mm-bar green" id="bar-ram" style="width:0%"></div></div>
+          <div class="mm-val" id="val-ram">0%</div>
+        </div>
+        <div class="mini-metric" id="mm-net">
+          <div class="mm-label">Network I/O</div>
+          <div class="mm-bar-wrap"><div class="mm-bar purple" id="bar-net" style="width:0%"></div></div>
+          <div class="mm-val" id="val-net">0 MB/s</div>
+        </div>
+        <div class="mini-metric" id="mm-disk">
+          <div class="mm-label">Disk I/O</div>
+          <div class="mm-bar-wrap"><div class="mm-bar orange" id="bar-disk" style="width:0%"></div></div>
+          <div class="mm-val" id="val-disk">0 MB/s</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Docker Panel ── -->
+    <div class="tab-panel" id="panel-docker">
+      <div class="panel-grid">
+        <div class="panel-controls">
+          <div class="controls-header">
+            <h3>Docker Container Engine</h3>
+            <span class="vm-status-badge" id="docker-status-badge">Idle</span>
+          </div>
+          <div class="config-group">
+            <label class="cfg-label">Base Image</label>
+            <select class="cfg-select" id="docker-image">
+              <option value="nginx">nginx:alpine (23 MB)</option>
+              <option value="node">node:18-alpine (180 MB)</option>
+              <option value="python">python:3.11-slim (130 MB)</option>
+              <option value="postgres">postgres:15-alpine (240 MB)</option>
+              <option value="redis">redis:7-alpine (32 MB)</option>
+            </select>
+          </div>
+          <div class="config-group">
+            <label class="cfg-label">Port Mapping</label>
+            <input class="cfg-input" id="docker-port" value="8080:80" placeholder="host:container" />
+          </div>
+          <div class="config-group">
+            <label class="cfg-label">Container Name</label>
+            <input class="cfg-input" id="docker-name" value="my-service" placeholder="container name" />
+          </div>
+          <div class="config-group">
+            <label class="cfg-label">Environment Variables</label>
+            <input class="cfg-input" id="docker-env" value="NODE_ENV=production" placeholder="KEY=value" />
+          </div>
+          <div class="action-buttons">
+            <button class="action-btn primary" id="docker-pull-btn" onclick="dockerDemo.pull()">
+              <svg viewBox="0 0 20 20"><path d="M10 3v10M10 13l-3-3m3 3l3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M3 17h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              Pull & Run
+            </button>
+            <button class="action-btn secondary" id="docker-inspect-btn" onclick="dockerDemo.inspect()" disabled>
+              Inspect
+            </button>
+            <button class="action-btn danger" id="docker-stop-btn" onclick="dockerDemo.stop()" disabled>
+              Stop & Remove
+            </button>
+          </div>
+          <div class="docker-layers" id="docker-layers" style="display:none">
+            <div class="layers-title">Image Layers</div>
+            <div id="layers-list"></div>
+          </div>
+        </div>
+        <div class="panel-terminal">
+          <div class="terminal-header">
+            <div class="terminal-dots">
+              <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            </div>
+            <span class="terminal-title" id="docker-terminal-title">docker — shell</span>
+            <div class="terminal-actions">
+              <button class="term-btn" onclick="clearTerminal('docker-terminal')">Clear</button>
+              <button class="term-btn" onclick="copyTerminal('docker-terminal')">Copy</button>
+            </div>
+          </div>
+          <div class="terminal-body" id="docker-terminal">
+            <div class="term-line"><span class="term-prompt">$</span> <span class="term-cmd">docker --version</span></div>
+            <div class="term-line term-output">Docker version 24.0.7, build afdd53b</div>
+            <div class="term-line term-output dim">CloudDeck Container Engine — Ready. Select an image and click Pull & Run.</div>
+          </div>
+        </div>
+      </div>
+      <div class="container-list-section" id="container-list-section" style="display:none">
+        <h4>Running Containers</h4>
+        <table class="container-table">
+          <thead><tr><th>CONTAINER ID</th><th>IMAGE</th><th>STATUS</th><th>PORTS</th><th>NAME</th></tr></thead>
+          <tbody id="container-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── AWS Panel ── -->
+    <div class="tab-panel" id="panel-aws">
+      <div class="aws-services-grid">
+        <!-- EC2 -->
+        <div class="aws-service-card" id="aws-ec2">
+          <div class="asc-header">
+            <div class="asc-icon ec2-icon">
+              <svg viewBox="0 0 48 48" fill="none"><rect x="8" y="8" width="32" height="32" rx="6" fill="url(#ec2g)"/><rect x="16" y="16" width="16" height="16" rx="3" fill="white" opacity=".9"/><defs><linearGradient id="ec2g" x1="8" y1="8" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#FF9900"/><stop offset="1" stop-color="#FF6B35"/></linearGradient></defs></svg>
+            </div>
+            <div>
+              <div class="asc-name">Amazon EC2</div>
+              <div class="asc-desc">Elastic Compute Cloud</div>
+            </div>
+            <span class="asc-badge" id="ec2-badge">Idle</span>
+          </div>
+          <p class="asc-info">Scalable virtual servers in the cloud. Launch instances in seconds with your choice of OS, compute, and storage configuration.</p>
+          <div class="asc-steps">
+            <div class="step-chip active">1. Choose AMI</div>
+            <div class="step-chip">2. Instance Type</div>
+            <div class="step-chip">3. Configure</div>
+            <div class="step-chip">4. Launch</div>
+          </div>
+          <button class="asc-btn" id="ec2-btn" onclick="awsDemo.launchEC2()">Launch EC2 Instance</button>
+          <div class="asc-terminal" id="ec2-terminal" style="display:none"></div>
+        </div>
+
+        <!-- S3 -->
+        <div class="aws-service-card" id="aws-s3">
+          <div class="asc-header">
+            <div class="asc-icon s3-icon">
+              <svg viewBox="0 0 48 48" fill="none"><rect x="8" y="8" width="32" height="32" rx="6" fill="url(#s3g)"/><path d="M24 14l8 4v12l-8 4-8-4V18l8-4z" fill="white" opacity=".9"/><defs><linearGradient id="s3g" x1="8" y1="8" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#7B68EE"/><stop offset="1" stop-color="#6C63FF"/></linearGradient></defs></svg>
+            </div>
+            <div>
+              <div class="asc-name">Amazon S3</div>
+              <div class="asc-desc">Simple Storage Service</div>
+            </div>
+            <span class="asc-badge" id="s3-badge">Idle</span>
+          </div>
+          <p class="asc-info">Infinitely scalable object storage. Store and retrieve any amount of data — files, images, backups, static websites.</p>
+          <div class="s3-upload-area" id="s3-upload-area">
+            <div class="s3-upload-icon">📁</div>
+            <div class="s3-upload-text">Drag & drop or click to simulate file upload</div>
+            <input type="file" id="s3-file-input" style="display:none" multiple onchange="awsDemo.uploadS3()" />
+          </div>
+          <div class="asc-steps">
+            <div class="step-chip active">1. Create Bucket</div>
+            <div class="step-chip">2. Set Permissions</div>
+            <div class="step-chip">3. Upload Objects</div>
+            <div class="step-chip">4. Enable CDN</div>
+          </div>
+          <button class="asc-btn" id="s3-btn" onclick="awsDemo.uploadS3()">Simulate S3 Upload</button>
+          <div class="asc-terminal" id="s3-terminal" style="display:none"></div>
+        </div>
+
+        <!-- Lambda -->
+        <div class="aws-service-card" id="aws-lambda">
+          <div class="asc-header">
+            <div class="asc-icon lambda-icon">
+              <svg viewBox="0 0 48 48" fill="none"><rect x="8" y="8" width="32" height="32" rx="6" fill="url(#lambdag)"/><path d="M16 34l6-14 4 8 3-5 3 11" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity=".9" fill="none"/><defs><linearGradient id="lambdag" x1="8" y1="8" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#00C896"/><stop offset="1" stop-color="#00D8B4"/></linearGradient></defs></svg>
+            </div>
+            <div>
+              <div class="asc-name">AWS Lambda</div>
+              <div class="asc-desc">Serverless Functions</div>
+            </div>
+            <span class="asc-badge" id="lambda-badge">Idle</span>
+          </div>
+          <p class="asc-info">Run code without provisioning servers. Automatically scales from zero to thousands of concurrent executions in milliseconds.</p>
+          <div class="config-group" style="margin-top:12px;">
+            <label class="cfg-label">Function Runtime</label>
+            <select class="cfg-select" id="lambda-runtime">
+              <option>Node.js 20.x</option>
+              <option>Python 3.11</option>
+              <option>Java 17</option>
+              <option>Go 1.x</option>
+            </select>
+          </div>
+          <div class="cold-start-meter" id="cold-start-meter" style="display:none">
+            <div class="cs-label">Cold Start Latency</div>
+            <div class="cs-bar-wrap"><div class="cs-bar" id="cs-bar"></div></div>
+            <div class="cs-val" id="cs-val">0 ms</div>
+          </div>
+          <button class="asc-btn" id="lambda-btn" onclick="awsDemo.invokeLambda()">Invoke Function</button>
+          <div class="asc-terminal" id="lambda-terminal" style="display:none"></div>
+        </div>
+
+        <!-- RDS -->
+        <div class="aws-service-card" id="aws-rds">
+          <div class="asc-header">
+            <div class="asc-icon rds-icon">
+              <svg viewBox="0 0 48 48" fill="none"><rect x="8" y="8" width="32" height="32" rx="6" fill="url(#rdsg)"/><ellipse cx="24" cy="18" rx="10" ry="4" fill="white" opacity=".9"/><path d="M14 18v12c0 2.2 4.48 4 10 4s10-1.8 10-4V18" stroke="white" stroke-width="2" opacity=".9" fill="none"/><line x1="14" y1="24" x2="34" y2="24" stroke="white" stroke-width="2" opacity=".6"/><defs><linearGradient id="rdsg" x1="8" y1="8" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#FF4B8B"/><stop offset="1" stop-color="#FF6B35"/></linearGradient></defs></svg>
+            </div>
+            <div>
+              <div class="asc-name">Amazon RDS</div>
+              <div class="asc-desc">Managed Relational DB</div>
+            </div>
+            <span class="asc-badge" id="rds-badge">Idle</span>
+          </div>
+          <p class="asc-info">Managed relational database service supporting MySQL, PostgreSQL, MariaDB, Oracle, and Microsoft SQL Server with automatic backups.</p>
+          <div class="asc-steps">
+            <div class="step-chip active">1. Choose Engine</div>
+            <div class="step-chip">2. Set Credentials</div>
+            <div class="step-chip">3. Configure VPC</div>
+            <div class="step-chip">4. Create DB</div>
+          </div>
+          <button class="asc-btn" id="rds-btn" onclick="awsDemo.createRDS()">Create DB Instance</button>
+          <div class="asc-terminal" id="rds-terminal" style="display:none"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════ DOCKER USE CASES ═══════════════════════ -->
+  <section class="docker-uc-section" id="docker-usecases">
+    <div class="section-header">
+      <span class="section-eyebrow">Docker & Containers</span>
+      <h2 class="section-title">What We Run in Docker — and Why</h2>
+      <p class="section-sub">Containers package your app and all its dependencies into a portable, isolated unit that runs identically on any hardware</p>
+    </div>
+
+    <div class="docker-explainer">
+      <div class="docker-explain-card">
+        <div class="dec-header">
+          <div class="dec-icon">📦</div>
+          <div>
+            <div class="dec-title">What is a Docker Container?</div>
+            <div class="dec-sub">The building block of modern cloud deployment</div>
+          </div>
+        </div>
+        <p class="dec-text">A container is a lightweight, standalone executable package that includes <strong>code + runtime + libraries + system tools + settings</strong>. Unlike a Virtual Machine which virtualizes the entire OS, a container shares the host OS kernel — making it start in milliseconds, use far less RAM, and run dozens per machine.</p>
+        <div class="dec-compare">
+          <div class="dec-compare-col">
+            <div class="dcc-title vm-color">🖥️ Virtual Machine</div>
+            <div class="dcc-item">Full OS per instance</div>
+            <div class="dcc-item">~1–5 minute boot</div>
+            <div class="dcc-item">1–32 GB RAM each</div>
+            <div class="dcc-item">Gigabytes of disk</div>
+            <div class="dcc-item">Strong isolation</div>
+          </div>
+          <div class="dec-vs">VS</div>
+          <div class="dec-compare-col">
+            <div class="dcc-title docker-color">🐳 Docker Container</div>
+            <div class="dcc-item">Shared host OS kernel</div>
+            <div class="dcc-item">&lt;1 second startup</div>
+            <div class="dcc-item">50–500 MB RAM each</div>
+            <div class="dcc-item">Megabytes of image</div>
+            <div class="dcc-item">Process-level isolation</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="uc-grid">
+
+      <div class="uc-card">
+        <div class="uc-card-top">
+          <div class="uc-icon">🌐</div>
+          <div class="uc-label">Web Application Hosting</div>
+        </div>
+        <p class="uc-desc">Deploy <strong>nginx, Apache, or Node.js</strong> web servers as containers. Each container serves HTTP traffic on its port, isolated from other services. Multiple replicas can run behind a load balancer for high availability.</p>
+        <div class="uc-tech">
+          <span class="uc-tech-tag">nginx:alpine</span>
+          <span class="uc-tech-tag">node:18</span>
+          <span class="uc-tech-tag">apache:latest</span>
+        </div>
+        <div class="uc-hw">
+          <div class="uc-hw-row"><span>🖥️ Host</span><span>t3.medium EC2 (2 vCPU / 4 GB)</span></div>
+          <div class="uc-hw-row"><span>📦 Container RAM</span><span>128–256 MB per instance</span></div>
+          <div class="uc-hw-row"><span>🔌 Port</span><span>80/tcp → host:8080</span></div>
+          <div class="uc-hw-row"><span>⚖️ Scaling</span><span>2–10 replicas via ECS service</span></div>
+        </div>
+      </div>
+
+      <div class="uc-card">
+        <div class="uc-card-top">
+          <div class="uc-icon">⚙️</div>
+          <div class="uc-label">Microservices Architecture</div>
+        </div>
+        <p class="uc-desc">Break a large monolith into <strong>independent services</strong> — Auth, Payment, Notifications, Orders — each in its own container. Services communicate via REST or gRPC. Deploy, scale, and update each independently without downtime.</p>
+        <div class="uc-tech">
+          <span class="uc-tech-tag">python:flask</span>
+          <span class="uc-tech-tag">golang:gin</span>
+          <span class="uc-tech-tag">java:spring</span>
+        </div>
+        <div class="uc-hw">
+          <div class="uc-hw-row"><span>🖥️ Host</span><span>ECS Fargate (serverless)</span></div>
+          <div class="uc-hw-row"><span>📦 Container RAM</span><span>256–512 MB per service</span></div>
+          <div class="uc-hw-row"><span>🔌 Network</span><span>Service mesh / internal VPC DNS</span></div>
+          <div class="uc-hw-row"><span>⚖️ Scaling</span><span>Per-service Auto Scaling</span></div>
+        </div>
+      </div>
+
+      <div class="uc-card">
+        <div class="uc-card-top">
+          <div class="uc-icon">🗄️</div>
+          <div class="uc-label">Database & Cache Services</div>
+        </div>
+        <p class="uc-desc">Run <strong>PostgreSQL, MySQL, Redis, MongoDB</strong> as containers for development or staging environments. Mount persistent EBS volumes for data durability. In production, prefer managed services (RDS, ElastiCache) for backups and failover.</p>
+        <div class="uc-tech">
+          <span class="uc-tech-tag">postgres:15</span>
+          <span class="uc-tech-tag">redis:7</span>
+          <span class="uc-tech-tag">mongo:6</span>
+        </div>
+        <div class="uc-hw">
+          <div class="uc-hw-row"><span>🖥️ Host</span><span>r5.xlarge (memory-optimized)</span></div>
+          <div class="uc-hw-row"><span>📦 Container RAM</span><span>1–8 GB (DB size dependent)</span></div>
+          <div class="uc-hw-row"><span>💾 Storage</span><span>EBS gp3 volume (persistent)</span></div>
+          <div class="uc-hw-row"><span>🔌 Port</span><span>5432, 6379, 27017 (internal only)</span></div>
+        </div>
+      </div>
+
+      <div class="uc-card">
+        <div class="uc-card-top">
+          <div class="uc-icon">🔄</div>
+          <div class="uc-label">CI/CD Pipeline Workers</div>
+        </div>
+        <p class="uc-desc">Use Docker containers as <strong>ephemeral build agents</strong> for CI/CD systems like Jenkins, GitHub Actions, or GitLab CI. Each build runs in a fresh, clean container — spin up, build, test, push image, destroy. Ensures reproducible builds with no dependency drift.</p>
+        <div class="uc-tech">
+          <span class="uc-tech-tag">jenkins/jenkins</span>
+          <span class="uc-tech-tag">gitlab-runner</span>
+          <span class="uc-tech-tag">docker:dind</span>
+        </div>
+        <div class="uc-hw">
+          <div class="uc-hw-row"><span>🖥️ Host</span><span>c5.xlarge (compute-optimized)</span></div>
+          <div class="uc-hw-row"><span>📦 Container RAM</span><span>512 MB–2 GB per agent</span></div>
+          <div class="uc-hw-row"><span>⚡ Concurrency</span><span>8–16 parallel build agents</span></div>
+          <div class="uc-hw-row"><span>💾 Ephemeral</span><span>No persistent storage needed</span></div>
+        </div>
+      </div>
+
+      <div class="uc-card">
+        <div class="uc-card-top">
+          <div class="uc-icon">🤖</div>
+          <div class="uc-label">ML Model Serving</div>
+        </div>
+        <p class="uc-desc">Package trained ML models (TensorFlow, PyTorch, scikit-learn) into <strong>inference API containers</strong>. Each container exposes a REST endpoint that accepts inputs and returns predictions. Deploy multiple model versions simultaneously using container tags.</p>
+        <div class="uc-tech">
+          <span class="uc-tech-tag">tensorflow/serving</span>
+          <span class="uc-tech-tag">pytorch/torchserve</span>
+          <span class="uc-tech-tag">python:fastapi</span>
+        </div>
+        <div class="uc-hw">
+          <div class="uc-hw-row"><span>🖥️ Host</span><span>p3.2xlarge (GPU instance)</span></div>
+          <div class="uc-hw-row"><span>🎮 GPU</span><span>1× NVIDIA V100 (16 GB VRAM)</span></div>
+          <div class="uc-hw-row"><span>📦 Container RAM</span><span>8–32 GB (model size)</span></div>
+          <div class="uc-hw-row"><span>🔌 Port</span><span>8501 (REST) · 8500 (gRPC)</span></div>
+        </div>
+      </div>
+
+      <div class="uc-card">
+        <div class="uc-card-top">
+          <div class="uc-icon">🧪</div>
+          <div class="uc-label">Isolated Dev Environments</div>
+        </div>
+        <p class="uc-desc">With <strong>docker-compose</strong>, spin up a complete local stack — frontend, backend, DB, cache — all matching production. New team members clone the repo and run <code>docker compose up</code>. No more "works on my machine" issues.</p>
+        <div class="uc-tech">
+          <span class="uc-tech-tag">docker compose</span>
+          <span class="uc-tech-tag">devcontainers</span>
+          <span class="uc-tech-tag">multi-stage builds</span>
+        </div>
+        <div class="uc-hw">
+          <div class="uc-hw-row"><span>🖥️ Host</span><span>Developer laptop / t3.medium</span></div>
+          <div class="uc-hw-row"><span>📦 Stack RAM</span><span>1–4 GB for full compose stack</span></div>
+          <div class="uc-hw-row"><span>🔄 Volumes</span><span>Bind mounts for live code reload</span></div>
+          <div class="uc-hw-row"><span>🌐 Network</span><span>Bridge network (isolated)</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Docker Compose Architecture Diagram -->
+    <div class="compose-diagram">
+      <div class="compose-title">📋 Sample docker-compose.yml — Full-Stack Application</div>
+      <div class="compose-code">
+        <pre><code><span class="code-comment"># docker-compose.yml — Production-ready full stack</span>
+version: <span class="code-string">"3.9"</span>
+services:
+  <span class="code-cmd">frontend</span>:
+    image: <span class="code-string">nginx:alpine</span>
+    ports: [<span class="code-string">"80:80"</span>, <span class="code-string">"443:443"</span>]
+    volumes: [<span class="code-string">"./nginx.conf:/etc/nginx/nginx.conf"</span>]
+    depends_on: [backend]
+    restart: always
+
+  <span class="code-cmd">backend</span>:
+    build: <span class="code-string">./api</span>
+    environment:
+      DATABASE_URL: <span class="code-string">postgres://admin:pass@db:5432/appdb</span>
+      REDIS_URL: <span class="code-string">redis://cache:6379</span>
+      NODE_ENV: <span class="code-string">production</span>
+    ports: [<span class="code-string">"3000:3000"</span>]
+    depends_on: [db, cache]
+    deploy:
+      replicas: 3
+      resources:
+        limits: {cpus: <span class="code-string">"0.5"</span>, memory: <span class="code-string">512M</span>}
+
+  <span class="code-cmd">db</span>:
+    image: <span class="code-string">postgres:15-alpine</span>
+    volumes: [<span class="code-string">"pgdata:/var/lib/postgresql/data"</span>]
+    environment:
+      POSTGRES_DB: <span class="code-string">appdb</span>
+      POSTGRES_PASSWORD: <span class="code-string">pass</span>
+
+  <span class="code-cmd">cache</span>:
+    image: <span class="code-string">redis:7-alpine</span>
+    command: redis-server --maxmemory 256mb
+
+volumes:
+  pgdata: <span class="code-comment"># persistent DB storage</span></code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════ ARCHITECTURE ═══════════════════════ -->
+  <section class="arch-section" id="architecture">
+    <div class="section-header">
+      <span class="section-eyebrow">System Design</span>
+      <h2 class="section-title">Cloud Architecture</h2>
+      <p class="section-sub">How all services connect and communicate in a production cloud deployment</p>
+    </div>
+    <div class="arch-diagram">
+      <div class="arch-layer" id="arch-internet">
+        <div class="arch-layer-label">Internet / Users</div>
+        <div class="arch-nodes">
+          <div class="arch-node user-node">👤 Users</div>
+          <div class="arch-node cdn-node">🌐 CloudFront CDN</div>
+        </div>
+      </div>
+      <div class="arch-arrows"><div class="arch-arrow-line"></div></div>
+      <div class="arch-layer" id="arch-lb">
+        <div class="arch-layer-label">Load Balancing</div>
+        <div class="arch-nodes">
+          <div class="arch-node lb-node">⚖️ ALB</div>
+          <div class="arch-node waf-node">🛡️ WAF</div>
+          <div class="arch-node r53-node">🔗 Route 53</div>
+        </div>
+      </div>
+      <div class="arch-arrows"><div class="arch-arrow-line"></div></div>
+      <div class="arch-layer" id="arch-compute">
+        <div class="arch-layer-label">Compute Layer</div>
+        <div class="arch-nodes">
+          <div class="arch-node ec2-node">🖥️ EC2 ASG</div>
+          <div class="arch-node lambda-node">⚡ Lambda</div>
+          <div class="arch-node ecs-node">🐳 ECS</div>
+        </div>
+      </div>
+      <div class="arch-arrows"><div class="arch-arrow-line"></div></div>
+      <div class="arch-layer" id="arch-data">
+        <div class="arch-layer-label">Data Layer</div>
+        <div class="arch-nodes">
+          <div class="arch-node rds-node">🗄️ RDS MySQL</div>
+          <div class="arch-node s3-node">🪣 S3 Buckets</div>
+          <div class="arch-node cache-node">⚡ ElastiCache</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════ HARDWARE INFRASTRUCTURE ═══════════════════════ -->
+  <section class="hardware-section" id="hardware">
+    <div class="section-header">
+      <span class="section-eyebrow">Infrastructure Specs</span>
+      <h2 class="section-title">Underlying Hardware</h2>
+      <p class="section-sub">The physical and virtual hardware that powers every VM, container, and serverless function on this platform</p>
+    </div>
+
+    <div class="hw-overview-grid">
+      <div class="hw-stat-card">
+        <div class="hsc-icon">🏭</div>
+        <div class="hsc-val">34</div>
+        <div class="hsc-label">Global Data Centers</div>
+        <div class="hsc-sub">Across 12 geographic regions</div>
+      </div>
+      <div class="hw-stat-card">
+        <div class="hsc-icon">⚡</div>
+        <div class="hsc-val">400 Gbps</div>
+        <div class="hsc-label">Network Backbone</div>
+        <div class="hsc-sub">Private AWS global fibre</div>
+      </div>
+      <div class="hw-stat-card">
+        <div class="hsc-icon">💾</div>
+        <div class="hsc-val">3× Replication</div>
+        <div class="hsc-label">Storage Redundancy</div>
+        <div class="hsc-sub">EBS gp3 · 16K IOPS guaranteed</div>
+      </div>
+      <div class="hw-stat-card">
+        <div class="hsc-icon">🔋</div>
+        <div class="hsc-val">99.99%</div>
+        <div class="hsc-label">Power Uptime SLA</div>
+        <div class="hsc-sub">Diesel + UPS generator backup</div>
+      </div>
+    </div>
+
+    <div class="hw-detail-grid">
+
+      <div class="hw-detail-card">
+        <div class="hdc-header">
+          <div class="hdc-icon cpu">🔲</div>
+          <div class="hdc-title">CPU / Compute</div>
+        </div>
+        <div class="hdc-body">
+          <div class="hdc-row"><label>Processors</label><span>Intel Xeon Platinum 8375C (Ice Lake) · AMD EPYC 7R32 (Rome)</span></div>
+          <div class="hdc-row"><label>Clock Speed</label><span>3.5 GHz base · 3.9 GHz max boost</span></div>
+          <div class="hdc-row"><label>Cores per Host</label><span>48–192 physical cores per bare-metal host</span></div>
+          <div class="hdc-row"><label>Hyperthreading</label><span>2×vCPU per physical core</span></div>
+          <div class="hdc-row"><label>Virtualization</label><span>AWS Nitro System (custom KVM hypervisor)</span></div>
+          <div class="hdc-row"><label>vCPU isolation</label><span>Per-VM dedicated vCPU pinning available</span></div>
+        </div>
+      </div>
+
+      <div class="hw-detail-card">
+        <div class="hdc-header">
+          <div class="hdc-icon mem">🧠</div>
+          <div class="hdc-title">Memory (RAM)</div>
+        </div>
+        <div class="hdc-body">
+          <div class="hdc-row"><label>RAM Type</label><span>DDR4 ECC registered (3200 MHz)</span></div>
+          <div class="hdc-row"><label>Host Capacity</label><span>Up to 8 TB per bare-metal host</span></div>
+          <div class="hdc-row"><label>VM Allocation</label><span>1 GB (t2.micro) → 1,152 GB (p4d.24xlarge)</span></div>
+          <div class="hdc-row"><label>Memory Balloon</label><span>AWS Nitro prevents noisy-neighbour RAM pressure</span></div>
+          <div class="hdc-row"><label>Swap</label><span>Disabled on all EC2 instances (EBS-backed)</span></div>
+          <div class="hdc-row"><label>NUMA</label><span>NUMA-aware scheduling for memory-optimized (R/X) families</span></div>
+        </div>
+      </div>
+
+      <div class="hw-detail-card">
+        <div class="hdc-header">
+          <div class="hdc-icon storage">💿</div>
+          <div class="hdc-title">Storage</div>
+        </div>
+        <div class="hdc-body">
+          <div class="hdc-row"><label>Root Volume</label><span>EBS gp3 SSD — up to 16,000 IOPS, 1,000 MB/s</span></div>
+          <div class="hdc-row"><label>Instance Store</label><span>NVMe SSD local (i4i: up to 30 TB, 2M IOPS)</span></div>
+          <div class="hdc-row"><label>Max Volume</label><span>64 TB per EBS volume</span></div>
+          <div class="hdc-row"><label>Encryption</label><span>AES-256 at rest via AWS KMS (always on)</span></div>
+          <div class="hdc-row"><label>Replication</label><span>3× intra-AZ copies (EBS)</span></div>
+          <div class="hdc-row"><label>Snapshots</label><span>Incremental to S3 with cross-region copy</span></div>
+        </div>
+      </div>
+
+      <div class="hw-detail-card">
+        <div class="hdc-header">
+          <div class="hdc-icon net">🌐</div>
+          <div class="hdc-title">Networking</div>
+        </div>
+        <div class="hdc-body">
+          <div class="hdc-row"><label>Backbone</label><span>AWS private global fibre (400 Gbps between AZs)</span></div>
+          <div class="hdc-row"><label>VM Bandwidth</label><span>Up to 100 Gbps (p4d / c5n instances)</span></div>
+          <div class="hdc-row"><label>Free Tier</label><span>t2.micro: Low-to-Moderate (~few hundred Mbps)</span></div>
+          <div class="hdc-row"><label>Latency</label><span>&lt;1 ms intra-AZ · &lt;5 ms inter-AZ · &lt;60 ms cross-region</span></div>
+          <div class="hdc-row"><label>Protocols</label><span>IPv4 · IPv6 dual-stack · SR-IOV DPDK</span></div>
+          <div class="hdc-row"><label>Security</label><span>Security Groups (stateful) + NACLs (stateless)</span></div>
+        </div>
+      </div>
+
+      <div class="hw-detail-card">
+        <div class="hdc-header">
+          <div class="hdc-icon gpu">🎮</div>
+          <div class="hdc-title">GPU Accelerators</div>
+        </div>
+        <div class="hdc-body">
+          <div class="hdc-row"><label>Available GPUs</label><span>NVIDIA T4, V100 (16/32 GB), A10G, A100 (40/80 GB)</span></div>
+          <div class="hdc-row"><label>GPU Memory Bus</label><span>NVLink 3.0 (A100) — 600 GB/s bidirectional</span></div>
+          <div class="hdc-row"><label>CUDA</label><span>CUDA 11.x / 12.x drivers pre-installed via Deep Learning AMI</span></div>
+          <div class="hdc-row"><label>GPU Virtualization</label><span>Full GPU passthrough (no sharing on ML instances)</span></div>
+          <div class="hdc-row"><label>Use with Docker</label><span>--gpus all flag via NVIDIA Container Toolkit</span></div>
+          <div class="hdc-row"><label>EFA Networking</label><span>Elastic Fabric Adapter for distributed training (400 Gbps)</span></div>
+        </div>
+      </div>
+
+      <div class="hw-detail-card">
+        <div class="hdc-header">
+          <div class="hdc-icon security">🔒</div>
+          <div class="hdc-title">Security &amp; Compliance</div>
+        </div>
+        <div class="hdc-body">
+          <div class="hdc-row"><label>Hypervisor</label><span>AWS Nitro — hardware-enforced isolation (not software)</span></div>
+          <div class="hdc-row"><label>Boot Security</label><span>Secure Boot + UEFI attestation (Nitro TPM 2.0)</span></div>
+          <div class="hdc-row"><label>Network Encryption</label><span>TLS 1.3 in-transit · Macsec at physical layer</span></div>
+          <div class="hdc-row"><label>Phys. Security</label><span>Biometric access · 24×7 CCTV · armed guards</span></div>
+          <div class="hdc-row"><label>Certifications</label><span>ISO 27001 · SOC 1/2/3 · PCI-DSS · HIPAA · FedRAMP</span></div>
+          <div class="hdc-row"><label>Data Residency</label><span>Guarantee data stays in chosen region (GDPR compliant)</span></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════ PRICING & FREE TIER ═══════════════════════ -->
+  <section class="pricing-section" id="pricing">
+    <div class="pricing-inner">
+      <div class="section-header">
+        <span class="section-eyebrow">CloudDeck Pricing</span>
+        <h2 class="section-title">Transparent, Pay-as-you-go</h2>
+        <p class="section-sub">Start with the always-free tier. Upgrade only when your business scales.</p>
+      </div>
+
+      <div class="pricing-table-wrap">
+        <table class="pricing-master-table">
+          <thead>
+            <tr>
+              <th style="width: 25%">PRODUCT</th>
+              <th style="width: 35%">DESCRIPTION</th>
+              <th style="width: 40%">FREE TIER OFFER DETAILS</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div class="p-prod-title">CloudDeck EC2</div>
+                <div class="p-prod-sub">Elastic Compute Cloud</div>
+              </td>
+              <td class="p-desc">
+                Amazon Elastic Compute Cloud (Amazon EC2) is a web service that provides secure, resizable compute capacity in the cloud.
+              </td>
+              <td class="p-details">
+                <p>Use credits to access features in both <strong>Free</strong> and <strong>Paid</strong> plans. Free plan eligible instances include:</p>
+                <div class="p-elig-tags">
+                  <span class="p-tag">t2.micro</span>
+                  <span class="p-tag">t3.micro</span>
+                  <span class="p-tag">t4g.small</span>
+                </div>
+                <p class="p-limit">750 hours per month of Linux, RHEL, or SLES t2.micro instance usage.</p>
+                <a href="#" class="p-link">View EC2 Pricing →</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="p-prod-title">CloudDeck S3</div>
+                <div class="p-prod-sub">Simple Storage Service</div>
+              </td>
+              <td class="p-desc">
+                Amazon S3 is an object storage service that offers industry-leading scalability, data availability, security, and performance.
+              </td>
+              <td class="p-details">
+                <p>Always free service is on the <strong>Free Tier</strong> plan. Limits include:</p>
+                <ul class="p-list-simple">
+                  <li>5 GB of Standard Storage</li>
+                  <li>20,000 Get Requests</li>
+                  <li>2,000 Put Requests</li>
+                </ul>
+                <a href="#" class="p-link">View S3 Pricing →</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="p-prod-title">CloudDeck Lambda</div>
+                <div class="p-prod-sub">Serverless Computing</div>
+              </td>
+              <td class="p-desc">
+                AWS Lambda is a serverless compute service that lets you run code without provisioning or managing servers, creating workload-aware cluster scaling logic.
+              </td>
+              <td class="p-details">
+                <p>This always free service is on the <strong>Free and Paid plan</strong>. Limits:</p>
+                <ul class="p-list-simple">
+                  <li><strong>1,000,000</strong> free requests per month</li>
+                  <li>Up to <strong>400,000 GB-seconds</strong> of compute time per month</li>
+                </ul>
+                <a href="#" class="p-link">View Lambda Pricing →</a>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="p-prod-title">CloudDeck RDS</div>
+                <div class="p-prod-sub">Managed Relational Database</div>
+              </td>
+              <td class="p-desc">
+                Amazon Relational Database Service (RDS) makes it easy to set up, operate, and scale a relational database in the cloud.
+              </td>
+              <td class="p-details">
+                <p>Free Tier applicable for Single-AZ deployments:</p>
+                <ul class="p-list-simple">
+                  <li>750 Hrs of db.t3.micro DB instance</li>
+                  <li>20 GB of General Purpose (SSD) db storage</li>
+                  <li>20 GB for automated backups</li>
+                </ul>
+                <a href="#" class="p-link">View RDS Pricing →</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pricing-footer-cta">
+        <button class="btn-primary" onclick="openAuthModal('signup')">Create a Free Account Today</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════ STEP GUIDE ═══════════════════════ -->
+  <section class="guide-section" id="guide">
+    <div class="section-header">
+      <span class="section-eyebrow">Step-by-Step</span>
+      <h2 class="section-title">Deployment Guide</h2>
+      <p class="section-sub">Follow these steps to deploy a full-stack application on AWS from scratch</p>
+    </div>
+    <div class="guide-layout">
+      <div class="guide-steps-nav">
+        <div class="guide-step-item active" data-step="0" onclick="guideGoTo(0)">
+          <div class="gsi-num">01</div>
+          <div class="gsi-text">
+            <div class="gsi-title">Create AWS Account & Setup IAM</div>
+            <div class="gsi-sub">Free tier, billing alerts, permissions</div>
+          </div>
+        </div>
+        <div class="guide-step-item" data-step="1" onclick="guideGoTo(1)">
+          <div class="gsi-num">02</div>
+          <div class="gsi-text">
+            <div class="gsi-title">Configure VPC & Networking</div>
+            <div class="gsi-sub">Subnets, security groups, routing tables</div>
+          </div>
+        </div>
+        <div class="guide-step-item" data-step="2" onclick="guideGoTo(2)">
+          <div class="gsi-num">03</div>
+          <div class="gsi-text">
+            <div class="gsi-title">Launch EC2 & Install Docker</div>
+            <div class="gsi-sub">Instance setup, Docker engine, SSH keys</div>
+          </div>
+        </div>
+        <div class="guide-step-item" data-step="3" onclick="guideGoTo(3)">
+          <div class="gsi-num">04</div>
+          <div class="gsi-text">
+            <div class="gsi-title">Build & Push Docker Image</div>
+            <div class="gsi-sub">Dockerfile, ECR repository, image push</div>
+          </div>
+        </div>
+        <div class="guide-step-item" data-step="4" onclick="guideGoTo(4)">
+          <div class="gsi-num">05</div>
+          <div class="gsi-text">
+            <div class="gsi-title">Deploy to ECS + Setup RDS</div>
+            <div class="gsi-sub">Task definitions, services, database</div>
+          </div>
+        </div>
+        <div class="guide-step-item" data-step="5" onclick="guideGoTo(5)">
+          <div class="gsi-num">06</div>
+          <div class="gsi-text">
+            <div class="gsi-title">Add Load Balancer & Domain</div>
+            <div class="gsi-sub">ALB, Route 53, SSL certificate</div>
+          </div>
+        </div>
+        <div class="guide-step-item" data-step="6" onclick="guideGoTo(6)">
+          <div class="gsi-num">07</div>
+          <div class="gsi-text">
+            <div class="gsi-title">Monitor with CloudWatch</div>
+            <div class="gsi-sub">Dashboards, alarms, log groups</div>
+          </div>
+        </div>
+      </div>
+      <div class="guide-content-panel" id="guide-content-panel">
+        <!-- Filled by JS -->
+      </div>
+    </div>
+    <div class="guide-progress-bar">
+      <div class="guide-progress-fill" id="guide-progress-fill" style="width: 14.28%"></div>
+    </div>
+    <div class="guide-nav-btns">
+      <button class="btn-ghost" id="guide-prev" onclick="guidePrev()">← Previous</button>
+      <span class="guide-step-counter" id="guide-step-counter">Step 1 / 7</span>
+      <button class="btn-primary" id="guide-next" onclick="guideNext()">Next Step →</button>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════ METRICS ═══════════════════════ -->
+  <section class="metrics-section" id="metrics">
+    <div class="section-header">
+      <span class="section-eyebrow">Live Monitoring</span>
+      <h2 class="section-title">CloudWatch Metrics</h2>
+      <p class="section-sub">Real-time performance data from your simulated cloud environment</p>
+    </div>
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="mc-header">
+          <span class="mc-title">CPU Utilization</span>
+          <span class="mc-badge cpu">EC2</span>
+        </div>
+        <div class="mc-big-val" id="mc-cpu-val">--</div>
+        <div class="mc-sparkline">
+          <canvas id="spark-cpu" width="220" height="60"></canvas>
+        </div>
+        <div class="mc-footer">
+          <span class="mc-trend up" id="mc-cpu-trend">↑ 12%</span>
+          <span class="mc-period">last 5 min</span>
+        </div>
+      </div>
+      <div class="metric-card">
+        <div class="mc-header">
+          <span class="mc-title">Memory Usage</span>
+          <span class="mc-badge mem">RAM</span>
+        </div>
+        <div class="mc-big-val" id="mc-mem-val">--</div>
+        <div class="mc-sparkline">
+          <canvas id="spark-mem" width="220" height="60"></canvas>
+        </div>
+        <div class="mc-footer">
+          <span class="mc-trend down" id="mc-mem-trend">↓ 3%</span>
+          <span class="mc-period">last 5 min</span>
+        </div>
+      </div>
+      <div class="metric-card">
+        <div class="mc-header">
+          <span class="mc-title">Network In/Out</span>
+          <span class="mc-badge net">NET</span>
+        </div>
+        <div class="mc-big-val" id="mc-net-val">--</div>
+        <div class="mc-sparkline">
+          <canvas id="spark-net" width="220" height="60"></canvas>
+        </div>
+        <div class="mc-footer">
+          <span class="mc-trend up" id="mc-net-trend">↑ 28%</span>
+          <span class="mc-period">last 5 min</span>
+        </div>
+      </div>
+      <div class="metric-card">
+        <div class="mc-header">
+          <span class="mc-title">Lambda Invocations</span>
+          <span class="mc-badge lmb">λ</span>
+        </div>
+        <div class="mc-big-val" id="mc-lmb-val">--</div>
+        <div class="mc-sparkline">
+          <canvas id="spark-lmb" width="220" height="60"></canvas>
+        </div>
+        <div class="mc-footer">
+          <span class="mc-trend up" id="mc-lmb-trend">↑ 45%</span>
+          <span class="mc-period">last 5 min</span>
+        </div>
+      </div>
+    </div>
+    <div class="cloudwatch-log-section">
+      <div class="cw-header">
+        <span class="cw-title">📋 CloudWatch Log Stream — /aws/demo/simulation</span>
+        <div class="cw-actions">
+          <button class="term-btn" id="cw-pause-btn" onclick="toggleCWLog()">⏸ Pause</button>
+          <button class="term-btn" onclick="clearTerminal('cw-log')">Clear</button>
+        </div>
+      </div>
+      <div class="cw-log-body" id="cw-log">
+        <div class="term-line term-output dim">Waiting for log events... Start a demo to see live logs.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════ SERVICE SUMMARY ═══════════════════════ -->
+  <section class="summary-section" id="summary">
+    <div class="summary-inner">
+      <div class="section-header" style="margin-bottom:48px">
+        <span class="section-eyebrow">Platform Summary</span>
+        <h2 class="section-title">What CloudDeck Provides</h2>
+        <p class="section-sub">A unified platform to deploy, manage, and monitor cloud services — from a single VM to a global microservices fleet</p>
+      </div>
+
+      <div class="summary-cards">
+        <div class="summary-card sc-vm">
+          <div class="sc-icon">🖥️</div>
+          <div class="sc-title">Virtual Machines</div>
+          <div class="sc-what">What we provide</div>
+          <ul class="sc-list">
+            <li>On-demand compute for any OS (Linux / Windows)</li>
+            <li>Free Tier t2.micro → 96-core bare metal</li>
+            <li>Choice of region (Mumbai, Virginia, Ireland, Oregon)</li>
+            <li>SSH key access, Elastic IPs, Security Groups</li>
+            <li>Auto Scaling Groups for zero-downtime deployments</li>
+          </ul>
+          <div class="sc-conclusion">VMs are the backbone of cloud computing — a fully isolated OS in the cloud you control completely.</div>
+        </div>
+
+        <div class="summary-card sc-docker">
+          <div class="sc-icon">🐳</div>
+          <div class="sc-title">Docker Containers</div>
+          <div class="sc-what">What we provide</div>
+          <ul class="sc-list">
+            <li>Container runtime on EC2 or ECS Fargate (serverless)</li>
+            <li>Support for any Docker Hub or ECR image</li>
+            <li>docker-compose for multi-container full-stack apps</li>
+            <li>Auto-restart, health checks, resource limits (CPU/RAM)</li>
+            <li>Ephemeral build agents for CI/CD pipelines</li>
+          </ul>
+          <div class="sc-conclusion">Containers let you ship code 10× faster than VMs — same app behavior in dev, staging, and production.</div>
+        </div>
+
+        <div class="summary-card sc-aws">
+          <div class="sc-icon">☁️</div>
+          <div class="sc-title">AWS Managed Services</div>
+          <div class="sc-what">What we provide</div>
+          <ul class="sc-list">
+            <li><strong>EC2</strong> — Scalable virtual servers in any instance family</li>
+            <li><strong>S3</strong> — Infinitely scalable object storage + CDN</li>
+            <li><strong>Lambda</strong> — Serverless functions, pay per 100ms execution</li>
+            <li><strong>RDS</strong> — Managed MySQL/PostgreSQL with automatic backups</li>
+            <li>All services connected via VPC, IAM, and CloudWatch</li>
+          </ul>
+          <div class="sc-conclusion">AWS managed services eliminate operational overhead — no patching, no backups, no capacity planning needed.</div>
+        </div>
+      </div>
+
+      <div class="summary-conclusion">
+        <div class="sc-final-icon">🚀</div>
+        <h3 class="sc-final-title">From Zero to Production Cloud — in One Platform</h3>
+        <p class="sc-final-text">CloudDeck demonstrates the full lifecycle of modern cloud deployments: provision a VM, containerize your app with Docker, store assets on S3, expose a serverless API via Lambda, back it with RDS, and monitor everything through CloudWatch — all with real AWS CLI commands and interactive simulations you can follow step by step.</p>
+        <div class="sc-final-tags">
+          <span class="sc-tag">🔐 Secure by Default</span>
+          <span class="sc-tag">📈 Scales Automatically</span>
+          <span class="sc-tag">💰 Pay-as-you-go</span>
+          <span class="sc-tag">🌍 Globally Available</span>
+          <span class="sc-tag">⚡ Sub-second Startup</span>
+          <span class="sc-tag">🛡️ 99.99% SLA</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════ FOOTER ═══════════════════════ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="brand-logo small">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M16 2L2 9l14 7 14-7L16 2z" fill="url(#fg1)"/><path d="M2 23l14 7 14-7" stroke="url(#fg2)" stroke-width="2" stroke-linecap="round"/><path d="M2 16l14 7 14-7" stroke="url(#fg3)" stroke-width="2" stroke-linecap="round"/><defs><linearGradient id="fg1" x1="2" y1="2" x2="30" y2="16" gradientUnits="userSpaceOnUse"><stop stop-color="#6C63FF"/><stop offset="1" stop-color="#00D8B4"/></linearGradient><linearGradient id="fg2" x1="2" y1="23" x2="30" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#6C63FF"/><stop offset="1" stop-color="#00D8B4"/></linearGradient><linearGradient id="fg3" x1="2" y1="16" x2="30" y2="23" gradientUnits="userSpaceOnUse"><stop stop-color="#6C63FF"/><stop offset="1" stop-color="#00D8B4"/></linearGradient></defs></svg>
+        </div>
+        <span>CloudDeck Demo Platform</span>
+      </div>
+      <div class="footer-info">Built for project demonstration · Simulated cloud environment · No real resources provisioned</div>
+      <div class="footer-tags">
+        <span class="footer-tag">Virtual Machines</span>
+        <span class="footer-tag">Docker</span>
+        <span class="footer-tag">AWS EC2</span>
+        <span class="footer-tag">AWS Lambda</span>
+        <span class="footer-tag">Amazon S3</span>
+        <span class="footer-tag">Amazon RDS</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════ AUTH MODAL ═══════════════════════ -->
+  <div class="modal-overlay" id="auth-modal">
+    <div class="modal-container">
+      <button class="modal-close" onclick="closeAuthModal()">✖</button>
+      
+      <!-- Login Form -->
+      <div class="auth-form-wrap" id="form-login">
+        <div class="auth-logo">
+          <svg viewBox="0 0 32 32" fill="none" width="40"><path d="M16 2L2 9l14 7 14-7L16 2z" fill="url(#mg1)"/><path d="M2 23l14 7 14-7" stroke="url(#mg2)" stroke-width="2" stroke-linecap="round"/><path d="M2 16l14 7 14-7" stroke="url(#mg3)" stroke-width="2" stroke-linecap="round"/><defs><linearGradient id="mg1" x1="2" y1="2" x2="30" y2="16" gradientUnits="userSpaceOnUse"><stop stop-color="#6C63FF"/><stop offset="1" stop-color="#00D8B4"/></linearGradient><linearGradient id="mg2" x1="2" y1="23" x2="30" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#6C63FF"/><stop offset="1" stop-color="#00D8B4"/></linearGradient><linearGradient id="mg3" x1="2" y1="16" x2="30" y2="23" gradientUnits="userSpaceOnUse"><stop stop-color="#6C63FF"/><stop offset="1" stop-color="#00D8B4"/></linearGradient></defs></svg>
+        </div>
+        <h3 class="auth-title">Sign in to console</h3>
+        <form class="auth-form" onsubmit="event.preventDefault(); authDemo('login', this);">
+          <div class="input-group">
+            <label>Email Address</label>
+            <input id="login-email" type="email" placeholder="admin@domain.com" required>
+          </div>
+          <div class="input-group">
+            <label>Password</label>
+            <input id="login-pass" type="password" placeholder="••••••••" required>
+          </div>
+          <button type="submit" class="btn-primary auth-submit">Sign In</button>
+        </form>
+        <div class="auth-switch">New to CloudDeck? <button type="button" onclick="switchAuthMode('signup')">Create an account</button></div>
+      </div>
+
+      <!-- Sign Up Form -->
+      <div class="auth-form-wrap" id="form-signup" style="display:none">
+        <div class="auth-logo">
+          <svg viewBox="0 0 32 32" fill="none" width="40"><path d="M16 2L2 9l14 7 14-7L16 2z" fill="url(#mg1b)"/><path d="M2 23l14 7 14-7" stroke="url(#mg2b)" stroke-width="2" stroke-linecap="round"/><path d="M2 16l14 7 14-7" stroke="url(#mg3b)" stroke-width="2" stroke-linecap="round"/><defs><linearGradient id="mg1b" x1="2" y1="2" x2="30" y2="16" gradientUnits="userSpaceOnUse"><stop stop-color="#6C63FF"/><stop offset="1" stop-color="#00D8B4"/></linearGradient><linearGradient id="mg2b" x1="2" y1="23" x2="30" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#6C63FF"/><stop offset="1" stop-color="#00D8B4"/></linearGradient><linearGradient id="mg3b" x1="2" y1="16" x2="30" y2="23" gradientUnits="userSpaceOnUse"><stop stop-color="#6C63FF"/><stop offset="1" stop-color="#00D8B4"/></linearGradient></defs></svg>
+        </div>
+        <h3 class="auth-title">Create your AWS-like account</h3>
+        <form class="auth-form" onsubmit="event.preventDefault(); authDemo('signup', this);">
+          <div class="input-group">
+            <label>Full Name</label>
+            <input id="signup-name" type="text" placeholder="John Doe" required>
+          </div>
+          <div class="input-group">
+            <label>Email Address</label>
+            <input id="signup-email" type="email" placeholder="john@domain.com" required>
+          </div>
+          <div class="input-group">
+            <label>Password</label>
+            <input id="signup-pass" type="password" placeholder="Create strong password" required>
+          </div>
+          <button type="submit" class="btn-primary auth-submit">Verify Email &amp; Create Account</button>
+        </form>
+        <div class="auth-switch">Already have an account? <button type="button" onclick="switchAuthMode('login')">Sign in</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════ CHATBOT WIDGET ═══════════════════════ -->
+  <div class="chatbot-widget" id="chatbot-widget">
+    <!-- Chat Toggle Button -->
+    <button class="chat-toggle-btn" id="chat-toggle-btn" onclick="toggleChat()">
+      <svg viewBox="0 0 24 24" fill="none" class="chat-icon"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z" fill="currentColor"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" class="close-icon" style="display:none"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z" fill="currentColor"/></svg>
+    </button>
+    
+    <!-- Chat Window -->
+    <div class="chat-window" id="chat-window" style="display:none">
+      <div class="chat-header">
+        <div class="chat-agent-avatar">🤖</div>
+        <div class="chat-header-text">
+          <div class="chat-agent-name">CloudDeck Support</div>
+          <div class="chat-agent-status"><span class="status-dot"></span> Online</div>
+        </div>
+      </div>
+      <div class="chat-messages" id="chat-messages">
+        <div class="chat-msg bot-msg">
+          <div class="msg-bubble">Hello! I'm your Cloud Assistant. How can I help you deploy today?</div>
+        </div>
+      </div>
+      <div class="chat-input-area">
+        <input type="text" id="chat-input" placeholder="Ask a question..." onkeypress="handleChatKeyPress(event)">
+        <button class="chat-send-btn" onclick="sendChatMessage()">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="demos/vm-demo.js"></script>
+  <script src="demos/docker-demo.js"></script>
+  <script src="demos/aws-demo.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

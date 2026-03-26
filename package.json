@@ -1,0 +1,14 @@
+{
+  "name": "clouddeck-demo",
+  "version": "1.0.0",
+  "description": "Cloud Services Demo Platform with Vercel and MongoDB",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vercel dev"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "mongoose": "^8.23.0"
+  }
+}

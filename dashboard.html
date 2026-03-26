@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CloudDeck Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-logo">
+        <svg viewBox="0 0 32 32" fill="none" width="32" height="32">
+          <path d="M16 2L2 9l14 7 14-7L16 2z" fill="url(#g1)"/>
+          <path d="M2 23l14 7 14-7" stroke="url(#g2)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M2 16l14 7 14-7" stroke="url(#g3)" stroke-width="2" stroke-linecap="round"/>
+          <defs>
+            <linearGradient id="g1" x1="2" y1="2" x2="30" y2="16" gradientUnits="userSpaceOnUse"><stop stop-color="#6C63FF"/><stop offset="1" stop-color="#00D8B4"/></linearGradient>
+            <linearGradient id="g2" x1="2" y1="23" x2="30" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#6C63FF"/><stop offset="1" stop-color="#00D8B4"/></linearGradient>
+            <linearGradient id="g3" x1="2" y1="16" x2="30" y2="23" gradientUnits="userSpaceOnUse"><stop stop-color="#6C63FF"/><stop offset="1" stop-color="#00D8B4"/></linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <span class="brand-name">CloudDeck</span>
+    </div>
+    
+    <nav class="nav-menu">
+      <a href="#" class="nav-item active"><span class="icon">📊</span> Overview</a>
+      <a href="#" class="nav-item"><span class="icon">🖥️</span> Instances</a>
+      <a href="#" class="nav-item"><span class="icon">🗄️</span> Databases</a>
+      <a href="#" class="nav-item"><span class="icon">🌐</span> Networking</a>
+      <a href="#" class="nav-item"><span class="icon">💳</span> Billing</a>
+      <a href="#" class="nav-item"><span class="icon">⚙️</span> Settings</a>
+    </nav>
+    
+    <div class="user-profile">
+      <div class="avatar" id="nav-avatar">U</div>
+      <div class="user-info">
+        <div class="user-name" id="nav-name">Loading...</div>
+        <div class="user-email" id="nav-email">user@example.com</div>
+      </div>
+      <button class="logout-btn" onclick="logout()" title="Logout">🚪</button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <header class="topbar">
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input type="text" placeholder="Search resources, IP addresses, or docs...">
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn">🔔<span class="badge">2</span></button>
+        <button class="btn-primary" onclick="window.location.href='index.html#vm-plans'">➕ New Resource</button>
+      </div>
+    </header>
+
+    <div class="dashboard-scroll">
+      <!-- Welcome & Stats -->
+      <section class="welcome-section">
+        <h1 class="welcome-title">Welcome back, <span id="welcome-name" class="gradient-text">Creator</span>.</h1>
+        <p class="welcome-sub">Here is the current status of your cloud infrastructure.</p>
+        
+        <div class="stats-grid">
+          <div class="stat-card glass">
+            <div class="stat-icon purple">🖥️</div>
+            <div class="stat-content">
+              <div class="stat-label">Total Instances</div>
+              <div class="stat-value" id="stat-instances">0</div>
+            </div>
+          </div>
+          <div class="stat-card glass">
+            <div class="stat-icon green">⚡</div>
+            <div class="stat-content">
+              <div class="stat-label">System Health</div>
+              <div class="stat-value text-green">99.9%</div>
+            </div>
+          </div>
+          <div class="stat-card glass">
+            <div class="stat-icon yellow">💳</div>
+            <div class="stat-content">
+              <div class="stat-label">Estimated Cost</div>
+              <div class="stat-value" id="stat-cost">$0.00</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Active Services -->
+      <section class="services-section">
+        <div class="section-top">
+          <h2 class="section-title">My Cloud Resources</h2>
+          <div class="view-toggles">
+            <button class="view-btn active">Grid</button>
+            <button class="view-btn">List</button>
+          </div>
+        </div>
+        
+        <div class="empty-state" id="empty-state" style="display: none;">
+          <div class="empty-icon">☁️</div>
+          <h3>No resources running</h3>
+          <p>You haven't provisioned any virtual machines or databases yet.</p>
+          <button class="btn-primary" style="margin-top: 1rem" onclick="window.location.href='index.html#vm-plans'">Deploy a Server</button>
+        </div>
+
+        <div class="resources-grid" id="resources-grid">
+          <!-- Dynamically populated via JS -->
+          <div class="loading-spinner"></div>
+        </div>
+      </section>
+      
+      <!-- Network Map (Decorative/Static premium element) -->
+      <section class="network-map-section glass">
+        <div class="nm-header">
+          <h2 class="section-title" style="margin:0; font-size:1.1rem">Global Deployment Map</h2>
+          <span class="live-badge"><span class="pulse-dot"></span> Live</span>
+        </div>
+        <div class="map-container">
+          <div class="map-bg"></div>
+          <div class="node node-1 pulse"></div>
+          <div class="node node-2"></div>
+          <div class="node node-3 pulse"></div>
+          <svg class="map-lines" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <path d="M 20 40 Q 50 20 80 30" class="connection-line"/>
+            <path d="M 20 40 Q 40 70 60 80" class="connection-line"/>
+          </svg>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Interactive Terminal Overlay -->
+  <div class="terminal-overlay" id="terminal-overlay">
+    <div class="terminal-window">
+      <div class="terminal-header">
+        <div class="terminal-dots">
+          <span class="dot red" onclick="closeTerminal()"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+        <div class="terminal-title" id="terminal-title">SSH: Connecting...</div>
+      </div>
+      <div class="terminal-body" id="terminal-body">
+        <div class="term-line">CloudDeck Secure Shell (v2.4.1)</div>
+        <div class="term-line">Establishing secure tunnel... Done.</div>
+      </div>
+      <div class="terminal-input-row">
+        <span class="prompt">root@vm-ubuntu:~$</span>
+        <input type="text" class="terminal-input" id="terminal-input" autocomplete="off" spellcheck="false" autofocus>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+  
+  <script src="dashboard.js"></script>
+</body>
+</html>
