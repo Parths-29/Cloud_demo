@@ -1,3 +1,7 @@
+// ⚠️ LOCAL DEVELOPMENT ONLY
+// This file is used for local development with 'node server.js'
+// On Vercel, the app uses /api/ serverless functions instead
+
 const express = require('express');
 const path = require('path');
 const cors = require('cors');

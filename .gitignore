@@ -3,3 +3,8 @@ server.log
 .DS_Store
 package-lock.json
 .vscode/
+.env
+.env.local
+.vercel/
+dist/
+build/

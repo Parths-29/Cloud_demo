@@ -1,0 +1,10 @@
+.git
+.gitignore
+README.md
+node_modules
+package-lock.json
+demos/
+push.bat
+setup_git.bat
+server.log
+.env*

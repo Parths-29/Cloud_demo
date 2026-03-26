@@ -1,7 +1,7 @@
 const mongoose = require('mongoose');
 
-// The DB URI provided by the user
-const MONGODB_URI = "mongodb+srv://parthsharma1_db_user:Wy0fztKiuSpjSJ5E@cluster0.w0u0ddo.mongodb.net/Cloud_demon?retryWrites=true&w=majority";
+// The DB URI from environment variable
+const MONGODB_URI = process.env.MONGODB_URI;
 
 if (!MONGODB_URI) {
   throw new Error('Please define the MONGODB_URI environment variable inside .env.local');
