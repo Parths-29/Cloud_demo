@@ -31,6 +31,7 @@ async function connectToDatabase() {
       return mongoose;
     }).catch(err => {
       console.error('❌ MongoDB Connection Error:', err);
+      cached.promise = null; // Clear promise on failure to allow retry
       throw err;
     });
   }

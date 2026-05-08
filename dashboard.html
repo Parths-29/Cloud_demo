@@ -135,26 +135,53 @@
     </div>
   </main>
 
-  <!-- Interactive Terminal Overlay -->
-  <div class="terminal-overlay" id="terminal-overlay">
-    <div class="terminal-window">
-      <div class="terminal-header">
-        <div class="terminal-dots">
-          <span class="dot red" onclick="closeTerminal()"></span>
-          <span class="dot yellow"></span>
-          <span class="dot green"></span>
+  <!-- VM Console Slide-in Panel -->
+  <div class="vm-backdrop" id="vm-backdrop" onclick="closeTerminal()"></div>
+  <div class="vm-console-panel" id="vm-panel">
+    
+    <div class="vm-panel-header">
+      <div class="vm-header-top">
+        <div class="vm-titlebar">
+          <div class="vm-dots">
+            <span class="dot red" onclick="closeTerminal()"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+          </div>
+          <span class="vm-title" id="vm-title">instance-7x9ab</span>
         </div>
-        <div class="terminal-title" id="terminal-title">SSH: Connecting...</div>
+        <button class="vm-close-btn" onclick="closeTerminal()">✕</button>
       </div>
-      <div class="terminal-body" id="terminal-body">
-        <div class="term-line">CloudDeck Secure Shell (v2.4.1)</div>
-        <div class="term-line">Establishing secure tunnel... Done.</div>
-      </div>
-      <div class="terminal-input-row">
-        <span class="prompt">root@vm-ubuntu:~$</span>
-        <input type="text" class="terminal-input" id="terminal-input" autocomplete="off" spellcheck="false" autofocus>
+      
+      <div class="vm-info-bar">
+        <div class="vm-badge live"><span class="vm-badge-dot"></span> CONNECTED</div>
+        <div class="vm-badge os">Ubuntu 22.04 LTS</div>
+        <div class="vm-badge ip" id="vm-header-ip">192.168.1.1</div>
+        
+        <div class="vm-meters">
+          <div class="vm-meter">
+            <span class="vm-meter-lbl">CPU</span>
+            <div class="vm-meter-bar"><div class="vm-meter-fill cpu" id="vm-cpu-fill" style="width: 5%"></div></div>
+            <span class="vm-meter-val" id="vm-cpu-val">5%</span>
+          </div>
+          <div class="vm-meter">
+            <span class="vm-meter-lbl">RAM</span>
+            <div class="vm-meter-bar"><div class="vm-meter-fill ram" id="vm-ram-fill" style="width: 14%"></div></div>
+            <span class="vm-meter-val" id="vm-ram-val">14%</span>
+          </div>
+        </div>
       </div>
     </div>
+
+    <div class="vm-terminal-body" id="terminal-body" onclick="document.getElementById('terminal-input').focus()">
+      <!-- terminal lines go here -->
+    </div>
+    
+    <div class="vm-input-row" onclick="document.getElementById('terminal-input').focus()">
+      <span class="vm-prompt-label">root@<span id="vm-prompt-host">host</span>:~#</span>
+      <input type="text" class="vm-input" id="terminal-input" autocomplete="off" spellcheck="false" autofocus>
+      <span class="vm-cursor"></span>
+    </div>
+    
   </div>
 
   <div class="toast-container" id="toast-container"></div>

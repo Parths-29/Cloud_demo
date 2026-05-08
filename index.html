@@ -313,6 +313,11 @@
         <span class="tab-label">AWS Services</span>
         <span class="tab-sub">S3 · Lambda · RDS</span>
       </button>
+      <button class="tab-btn" data-tab="firebase" id="tab-firebase">
+        <span class="tab-icon">🔥</span>
+        <span class="tab-label">Firebase</span>
+        <span class="tab-sub">Real-time DB</span>
+      </button>
     </div>
 
     <!-- ── VM Panel ── -->
@@ -598,6 +603,25 @@
           </div>
           <button class="asc-btn" id="rds-btn" onclick="awsDemo.createRDS()">Create DB Instance</button>
           <div class="asc-terminal" id="rds-terminal" style="display:none"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Firebase Panel ── -->
+    <div class="tab-panel" id="panel-firebase">
+      <div class="panel-grid" style="grid-template-columns: 1fr; max-width: 600px; margin: 0 auto; background: var(--bg-primary); border-radius: 24px;">
+        <div class="panel-controls" style="padding: 30px;">
+          <div class="controls-header" style="margin-bottom: 20px;">
+            <h3 style="font-size: 20px; font-weight: 700;">🔥 Firebase Live Demo</h3>
+            <span class="vm-status-badge running" style="color:var(--green); background:rgba(52,199,89,0.1); border-color:rgba(52,199,89,0.2);">Connected</span>
+          </div>
+          <div class="firebase-chat">
+             <ul id="firebase-msg-list" class="chat-list" style="max-height: 250px; overflow-y:auto; list-style:none; padding:15px; background:var(--bg-secondary); border-radius:14px; margin-bottom:20px; font-family:var(--font-mono); font-size:14px; color:var(--text-primary); border: 1px solid var(--border);"></ul>
+             <div class="config-group" style="display:flex; gap:12px;">
+               <input class="cfg-input" type="text" id="firebase-msg-input" placeholder="Enter message to sync globally..." style="height:48px;">
+               <button class="action-btn primary" onclick="sendFirebaseMsg()" style="flex-shrink:0; width:120px; height:48px; border-radius: 12px;">Send</button>
+             </div>
+          </div>
         </div>
       </div>
     </div>
@@ -1408,5 +1432,45 @@ volumes:
   <script src="demos/docker-demo.js"></script>
   <script src="demos/aws-demo.js"></script>
   <script src="app.js"></script>
+
+  <!-- Firebase Integration -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js";
+    import { getDatabase, ref, push, onChildAdded } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDgwFxqMGnaMgQrCOWDLc0uRdBFGNLpwC8",
+      authDomain: "cloud-demo-c99a5.firebaseapp.com",
+      databaseURL: "https://cloud-demo-c99a5-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "cloud-demo-c99a5",
+      storageBucket: "cloud-demo-c99a5.firebasestorage.app",
+      messagingSenderId: "1013578480877",
+      appId: "1:1013578480877:web:c8c33bb9dc4975bca860e4"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    window.sendFirebaseMsg = function () {
+      const msg = document.getElementById("firebase-msg-input").value;
+      if (!msg) return;
+      push(ref(db, "messages"), msg);
+      document.getElementById("firebase-msg-input").value = "";
+    };
+
+    onChildAdded(ref(db, "messages"), (data) => {
+      const list = document.getElementById("firebase-msg-list");
+      const li = document.createElement("li");
+      li.style.marginBottom = "8px";
+      li.style.padding = "10px 14px";
+      li.style.background = "var(--bg-primary)";
+      li.style.borderRadius = "10px";
+      li.style.border = "1px solid var(--border)";
+      li.style.boxShadow = "0 2px 8px rgba(0,0,0,0.03)";
+      li.innerText = data.val();
+      list.appendChild(li);
+      list.scrollTop = list.scrollHeight;
+    });
+  </script>
 </body>
 </html>
